@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables: light by default, .dark overrides. We keep these minimal so Tailwind utility classes continue to work.
+   This provides a safe global background/text and a few helpers for cards/accents. */
+:root {
+  --bg: #ffffff;
+  --text: #0f1724; /* slate-900 */
+  --muted: #6b7280; /* slate-400 */
+  --card: #f8fafc; /* gray-ish card */
+  --accent: #6366f1; /* indigo-500 */
+  color-scheme: light;
+}
+.dark {
+  --bg: #0b1220; /* deep navy */
+  --text: #e6eef8; /* near-white */
+  --muted: #9ca3af; /* muted light */
+  --card: #071029; /* slightly lighter than background */
+  --accent: #8b5cf6; /* indigo-400-ish */
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 200ms ease, color 200ms ease;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--accent); }
+
+/* small helper card class in case you want consistent card backgrounds */
+.card { background-color: var(--card); color: var(--text); }
+
+/* Keep images responsive */
+img { max-width: 100%; height: auto; }
+
+/* A lightweight focus style that shows clearly in both themes */
+:focus {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+}
+
+/* End of theme helpers */
